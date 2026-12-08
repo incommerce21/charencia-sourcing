@@ -9,10 +9,12 @@ img{display:block;width:100%}
 section{position:relative}
 .hd{background:#a31d27;height:900px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .arch{position:relative;width:640px;height:780px;border-radius:320px 320px 0 0;background:#0f4a3a;border:5px solid #d9b865;box-shadow:0 0 0 12px #a31d27,0 0 0 15px #d9b865;text-align:center;color:#f6e7bd}
-.arch .t1{margin-top:150px;font-family:'Jua';font-size:62px;line-height:1.25;letter-spacing:2px}
+.arch .t1{margin-top:120px;font-family:'Jua';font-size:62px;line-height:1.25;letter-spacing:2px}
 .arch .t2{font-family:'Gaegu';font-weight:700;font-size:34px;margin-top:14px;color:#d9b865}
 .arch .cut{position:absolute;bottom:92px;height:300px;width:auto}
 .arch .c1{left:112px}.arch .c2{right:98px;height:262px;bottom:92px}
+.arch .panel{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);background:#fff;border-radius:28px;padding:22px 26px 12px;display:flex;align-items:flex-end;gap:14px;width:auto;border:4px solid #d9b865}
+.arch .panel img{mix-blend-mode:normal}
 .arch .badge{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);width:330px;background:#f6ecd2;border:4px solid #d9b865;border-radius:60px;padding:6px 0 4px}
 .arch .badge img{width:210px;margin:0 auto}
 .band{height:70px;background:#a31d27}
@@ -26,11 +28,11 @@ section{position:relative}
 .opt h2{font-family:'Jua';font-size:58px;color:#a31d27;font-weight:400;letter-spacing:1px}
 .opt .sub{font-size:30px;color:#7a6a58;margin-top:6px}
 .cards{display:flex;gap:30px;margin-top:44px}
-.card{flex:1;border:3px solid #e6d7b5;border-radius:26px;padding:34px 20px 34px;background:#fffdf8}
+.card{flex:1;border:3px solid #e6d7b5;border-radius:26px;padding:34px 20px 34px;background:#fff}
 .card .no{font-family:'Jua';font-size:30px;color:#0f4a3a}
 .card .nm{font-family:'Jua';font-size:44px;margin:4px 0 14px}
 .card .im{height:330px;display:flex;align-items:flex-end;justify-content:center}
-.card .im img{width:auto;height:100%}
+.card .im img{width:auto;height:100%;mix-blend-mode:multiply}
 .card .sz{margin-top:22px;font-size:32px;line-height:1.4}
 .card .sz b{font-family:'Jua';font-weight:400;color:#a31d27}
 .card .pk{display:inline-block;margin-top:14px;background:#0f4a3a;color:#f6e7bd;border-radius:30px;padding:2px 22px 0;font-size:30px;font-weight:700}
@@ -49,14 +51,14 @@ section{position:relative}
 .sizes{background:#fbf5e8;padding:70px 0 60px;text-align:center}
 .sizes h2{font-family:'Jua';font-weight:400;font-size:52px;color:#0f4a3a}
 .sizes .sub{font-size:30px;color:#7a6a58;margin:6px 0 40px}
-.board{position:relative;margin:0 auto;width:760px;height:690px}
+.board{position:relative;margin:0 auto;width:760px;height:600px}
 .ruler{position:absolute;left:0;top:0;width:60px;height:640px}
 .tick{position:absolute;left:34px;width:26px;border-top:2px solid #6b5a47}
 .tick.m{width:16px;left:44px;border-top-width:1px}
 .tick span{position:absolute;left:-34px;top:-17px;font-family:'Gaegu';font-weight:700;font-size:26px;color:#6b5a47}
 .gl{position:absolute;left:60px;right:0;border-top:1.5px dashed #d2bf94}
 .item{position:absolute;bottom:50px}
-.item img{width:100%}
+.item img{width:100%;mix-blend-mode:multiply}
 .item .lb{position:absolute;left:0;right:0;bottom:-56px;text-align:center;font-family:'Jua';font-size:30px;line-height:1.1}
 .item .lb em{display:block;font-style:normal;font-family:'Gaegu';font-weight:700;font-size:26px;color:#a31d27;margin-top:2px}
 .use{background:#fff;padding:76px 60px 70px;text-align:center}
@@ -79,7 +81,7 @@ th{width:200px;font-family:'Jua';font-weight:400;color:#0f4a3a;background:#fbf5e
 <section class="hd"><div class="arch">
 <div class="t1">크리스마스<br>케이크 토퍼</div>
 <div class="t2">노움메리 · 루돌프메리</div>
-<img class="cut c1" src="nomu_cut.png" alt="노움메리"><img class="cut c2" src="rud_cut.png" alt="루돌프메리">
+<div class="panel"><img src="nomu_cut.png" alt="노움메리" style="height:300px;width:auto"><img src="rud_cut.png" alt="루돌프메리" style="height:245px;width:auto"></div>
 <div class="badge"><img src="logo.png" alt="charencia"></div>
 </div></section>
 
@@ -138,9 +140,9 @@ th{width:200px;font-family:'Jua';font-weight:400;color:#0f4a3a;background:#fbf5e
 <section class="fin"><img class="p" src="intro_pair.jpg" alt="노움메리와 루돌프메리"><div class="l">올겨울, 나만의 케이크로 꾸며 보세요</div><div class="logo"><img src="logo.png" alt="charencia"></div></section>
 </div>
 <script>
-(function(){var b=document.getElementById('board'),k=30.5,base=50,h='';
+(function(){var b=document.getElementById('board'),k=24.4,base=50,h='';
 for(var c=0;c<=20;c++){var y=base+c*k;h+='<div class="tick'+(c%5?' m':'')+'" style="bottom:'+(y-1)+'px;top:auto">'+(c%5==0?'<span>'+c+'cm</span>':'')+'</div>';if(c%5==0&&c>0)h+='<div class="gl" style="bottom:'+y+'px"></div>';}
-h+='<div class="item" style="left:130px;width:'+(735*0.5)+'px;bottom:'+(base-10)+'px"><img src="nomu_cut.png" alt="노움메리"><div class="lb">노움메리<em>11.5 x 17.5cm</em></div></div>';
-h+='<div class="item" style="left:430px;width:'+(767*0.5)+'px;bottom:'+(base-10)+'px"><img src="rud_cut.png" alt="루돌프메리"><div class="lb">루돌프메리<em>12 x 14.5cm</em></div></div>';
+h+='<div class="item" style="left:120px;width:'+(735*0.4)+'px;bottom:'+(base-10)+'px"><img src="nomu_cut.png" alt="노움메리"><div class="lb">노움메리<em>11.5 x 17.5cm</em></div></div>';
+h+='<div class="item" style="left:440px;width:'+(767*0.4)+'px;bottom:'+(base-10)+'px"><img src="rud_cut.png" alt="루돌프메리"><div class="lb">루돌프메리<em>12 x 14.5cm</em></div></div>';
 b.innerHTML=h;})();
 </script></body></html>
